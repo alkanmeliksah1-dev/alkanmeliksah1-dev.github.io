@@ -35,10 +35,10 @@ const scoreHref = href(lang, 'contact') + '?subject=scores';
     {w.links && <p class="links">{w.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.kind === 'watch' ? ui.watchOn[lang] : ui.listenOn[lang]}</a>)}</p>}
     {w.score && (
       <a class={`score${w.score[0] > w.score[1] ? ' score--wide' : ''}`} href={scoreHref} style={`aspect-ratio: ${w.score[0]} / ${w.score[1]}`}>
-        <img src={`/images/scores/${w.slug}-560.webp?v=2`} srcset={`/images/scores/${w.slug}-560.webp?v=2 560w, /images/scores/${w.slug}-1120.webp?v=2 1120w`}
+        <img src={`/images/scores/${w.slug}-560.webp?v=3`} srcset={`/images/scores/${w.slug}-560.webp?v=3 560w, /images/scores/${w.slug}-1120.webp?v=3 1120w`}
           sizes={w.score[0] > w.score[1] ? '(max-width: 900px) 92vw, 520px' : '(max-width: 900px) 70vw, 340px'}
           width={w.score[0]} height={w.score[1]} alt={`${w.title} · ${ui.scoreAlt[lang]}`} loading="lazy" decoding="async" />
-        <img class="score-brass" src={`/images/scores/${w.slug}-560-brass.webp?v=2`} srcset={`/images/scores/${w.slug}-560-brass.webp?v=2 560w, /images/scores/${w.slug}-1120-brass.webp?v=2 1120w`}
+        <img class="score-brass" src={`/images/scores/${w.slug}-560-brass.webp?v=3`} srcset={`/images/scores/${w.slug}-560-brass.webp?v=3 560w, /images/scores/${w.slug}-1120-brass.webp?v=3 1120w`}
           sizes={w.score[0] > w.score[1] ? '(max-width: 900px) 92vw, 520px' : '(max-width: 900px) 70vw, 340px'}
           width={w.score[0]} height={w.score[1]} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <span class="score-cta">{ui.scoreCta[lang]} <span aria-hidden="true">→</span></span>
