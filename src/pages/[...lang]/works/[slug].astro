@@ -38,6 +38,9 @@ const scoreHref = href(lang, 'contact') + '?subject=scores';
         <img src={`/images/scores/${w.slug}-560.webp`} srcset={`/images/scores/${w.slug}-560.webp 560w, /images/scores/${w.slug}-1120.webp 1120w`}
           sizes={w.score[0] > w.score[1] ? '(max-width: 900px) 92vw, 520px' : '(max-width: 900px) 70vw, 340px'}
           width={w.score[0]} height={w.score[1]} alt={`${w.title} · ${ui.scoreAlt[lang]}`} loading="lazy" decoding="async" />
+        <img class="score-brass" src={`/images/scores/${w.slug}-560-brass.webp`} srcset={`/images/scores/${w.slug}-560-brass.webp 560w, /images/scores/${w.slug}-1120-brass.webp 1120w`}
+          sizes={w.score[0] > w.score[1] ? '(max-width: 900px) 92vw, 520px' : '(max-width: 900px) 70vw, 340px'}
+          width={w.score[0]} height={w.score[1]} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <span class="score-cta">{ui.scoreCta[lang]} <span aria-hidden="true">→</span></span>
       </a>
     )}
