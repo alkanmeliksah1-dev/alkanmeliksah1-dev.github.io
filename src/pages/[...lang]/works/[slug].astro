@@ -10,6 +10,16 @@ export const getStaticPaths = () => detailPaths(works);
 const { lang, item: w } = Astro.props as { lang: Lang; item: (typeof works)[number] };
 const notes = w.notes ? (w.notes[lang] ?? w.notes.en) : undefined;
 const notesLang = w.notes && w.notes[lang] ? lang : 'en';
+// Alıntı paragrafı (“…” ya da « … ») ve hemen ardından gelen "— Kaynak" satırı tek blok olarak gösterilir.
+type Block = { kind: 'p'; text: string } | { kind: 'quote'; text: string; cite?: string };
+const blocks: Block[] = [];
+(notes ?? []).forEach((t) => {
+  const last = blocks[blocks.length - 1];
+  if (/^[“"«]/.test(t)) blocks.push({ kind: 'quote', text: t });
+  else if (t.startsWith('— ') && last && last.kind === 'quote' && !last.cite) last.cite = t.slice(2);
+  else blocks.push({ kind: 'p', text: t });
+});
+const scoreHref = href(lang, 'contact') + '?subject=scores';
 ---
 <Base lang={lang} slug={`works/${w.slug}`} section="works" title={w.title} bg={photos.works}
   description={workDescription(w, lang)} image={workImage(w, lang)} ld={workLd(w, lang, nav.find((n) => n.slug === 'works')!.label[lang])}>
@@ -23,10 +33,20 @@ const notesLang = w.notes && w.notes[lang] ? lang : 'en';
     ))}
     {w.award && <p class="award">{w.award[lang]}</p>}
     {w.links && <p class="links">{w.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.kind === 'watch' ? ui.watchOn[lang] : ui.listenOn[lang]}</a>)}</p>}
+    {w.score && (
+      <a class={`score${w.score[0] > w.score[1] ? ' score--wide' : ''}`} href={scoreHref}>
+        <img src={`/images/scores/${w.slug}-560.webp`} srcset={`/images/scores/${w.slug}-560.webp 560w, /images/scores/${w.slug}-1120.webp 1120w`}
+          sizes={w.score[0] > w.score[1] ? '(max-width: 900px) 92vw, 520px' : '(max-width: 900px) 70vw, 340px'}
+          width={w.score[0]} height={w.score[1]} alt={`${w.title} · ${ui.scoreAlt[lang]}`} loading="lazy" decoding="async" />
+        <span class="score-cta">{ui.scoreCta[lang]} <span aria-hidden="true">→</span></span>
+      </a>
+    )}
     {notes && (
       <>
         <h2>{w.cat === 'stage' ? ui.aboutPlay[lang] : ui.programNotes[lang]}</h2>
-        <div class="prose" lang={notesLang}>{notes.map((p) => <p>{p}</p>)}</div>
+        <div class="prose" lang={notesLang}>{blocks.map((b) => b.kind === 'p' ? <p>{b.text}</p> : (
+          <blockquote class="note-quote"><p>{b.text}</p>{b.cite && <footer>— {b.cite}</footer>}</blockquote>
+        ))}</div>
       </>
     )}
     <p class="back"><a href={href(lang, 'works')}>{ui.allWorks[lang]}</a></p>

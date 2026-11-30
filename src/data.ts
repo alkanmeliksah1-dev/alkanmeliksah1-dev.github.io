@@ -112,6 +112,8 @@ export const ui = {
   fSend: { en: 'Send', tr: 'Gönder', fr: 'Envoyer' },
   fSubscribe: { en: 'Subscribe', tr: 'Abone ol', fr: 'S’abonner' },
   fSending: { en: 'Sending…', tr: 'Gönderiliyor…', fr: 'Envoi…' },
+  scoreCta: { en: 'Request the score', tr: 'Partisyonu talep edin', fr: 'Demander la partition' },
+  scoreAlt: { en: 'First page of the score', tr: 'Partisyonun ilk sayfası', fr: 'Première page de la partition' },
   subjects: {
     en: ['Commission / new work', 'Performance', 'Scores & recordings', 'Theatre & stage music', 'Press & media', 'Other'],
     tr: ['Eser siparişi', 'Seslendirme / icra', 'Partisyon ve kayıt', 'Tiyatro ve sahne müziği', 'Basın ve medya', 'Diğer'],
@@ -263,9 +265,11 @@ export const works: {
   scoring?: T;                         // konser: kadro
   role?: T; text?: string; director?: string;   // sahne: görev, metin, yönetmen
   award?: T; links?: Link[]; notes?: Notes;
+  score?: [number, number];            // partitürün ilk sayfası: /images/scores/{slug}-{560|1120}.webp (genişlik, yükseklik)
 }[] = [
   {
     slug: 'ab-i-revan', year: '2026', cat: 'concert', title: 'Ab-ı Revan',
+    score: [1120, 1585],
     scoring: { en: 'for clarinet, bass clarinet, cello and double bass', tr: 'klarnet, bas klarnet, çello ve kontrbas için', fr: 'pour clarinette, clarinette basse, violoncelle et contrebasse' },
     links: [{ kind: 'listen', url: 'https://soundcloud.com/meliksahalkan/ab-i-revan' }],
     notes: {
@@ -282,6 +286,7 @@ export const works: {
   },
   {
     slug: 'oteyakadan-takaza-act-0', year: '2026', cat: 'concert', title: 'ÖTEYAKADAN TAKAZA Act.0',
+    score: [1120, 865],
     scoring: { en: 'for a performer, an actor and electronics', tr: 'bir icracı, bir oyuncu ve elektronikler için', fr: 'pour un interprète, un acteur et électroniques' },
     notes: {
       fr: [
@@ -303,6 +308,7 @@ export const works: {
   },
   {
     slug: 'mahzen-ul-esrar', year: '2025', cat: 'concert', title: 'Mahzen-ül Esrar',
+    score: [1120, 1585],
     scoring: { en: 'for string quartet', tr: 'yaylı çalgılar dörtlüsü için', fr: 'pour quatuor à cordes' },
     links: [
       { kind: 'watch', url: 'https://youtu.be/PCFpS51N-qs' },
@@ -325,6 +331,7 @@ export const works: {
   },
   {
     slug: 'imaginary-dialogues-of-mortality', year: '2025', cat: 'concert', title: 'Imaginary Dialogues of Mortality',
+    score: [1120, 792],
     award: { en: 'Honorable Mention, Gilgamesh International Composition Competition', tr: 'Mansiyon, Gılgamış Uluslararası Bestecilik Yarışması', fr: 'Mention honorable, Concours international de composition Gilgamesh' },
     scoring: { en: 'for harp, trombone and electronics', tr: 'arp, trombon ve elektronikler için', fr: 'pour harpe, trombone et électroniques' },
     notes: {
@@ -361,33 +368,35 @@ export const works: {
   },
   {
     slug: 'butimar', year: '2024', cat: 'concert', title: 'Butimar',
-    scoring: { en: 'for solo flute', tr: 'solo flüt için', fr: 'pour flûte seule' },
+    scoring: { en: 'for flute', tr: 'flüt için', fr: 'pour flûte' },
     notes: {
       tr: [
-        'Bu eser, Fars mitolojisinden doğan ve daha sonra Türk-İslam kültüründe önem kazanan bir efsane olan Butimar kuşunun gizemli yaşamından ve trajik kaderinden esinlenmiştir. Butimar, denize duyduğu derin sevgiyle bilinir. Suyun üzerinde süzülür, yüzeyinin altına dalar, ama ondan asla içmez.',
-        'Efsaneye göre Butimar denizi öylesine derinden sever ki ondan içmeye kıyamaz ve böylece susuzluktan ölür. Bu trajik paradoks —sevdiğinin yanı başında olup ona dokunamamak; hayat kaynağının içinde yaşayıp ondan pay alamamak— Butimar’ı aşkın ve hasretin güçlü bir simgesi hâline getirmiştir.',
-        'Butimar efsanesi kadim Fars şiir geleneğine dayanır ve yalnızca mitolojik kahramanları değil, doğanın sembolik figürlerini de ölümsüzleştiren bir destan olan Firdevsî’nin Şehnâme’sinde anılır. Zamanla bu efsane Orta Doğu ve Orta Asya kültürlerine yayılmış; Farsça “su kuşu” anlamına gelen “bahri mâ”dan türeyen adı da Butimar’a dönüşmüştür.',
-        'Bu müzik eseri, Butimar’ın denize olan tutkusunu, ona yakın olup ondan içememenin çelişkisini ve nihayetinde susuzluktan ölme kaderini betimler. Kuş denizin üzerinde süzülür, derinliklerine dalar, yeniden yükselir ve aşk uğruna feda ettiği hayatının son anlarında göğe yükselir. Flüt; kuşun sesini, derin iç çekişlerini ve denizle kurduğu duyusal bağı temsil ederken, nefesi ve tınlaması denizin enginliğini, erişilmezliğini ve derin iç yankılarını betimler.',
-        'Bu eser, yalnızca bir kuşu betimlemenin ötesine geçer. İnsanlığın imkânsız özlemlerini, erişilebilir olanın içinde yaşarken erişilmez olana duyulan hasreti ve bu paradoksun yarattığı dayanılmaz gerilimi yansıtır.',
-        'Batıdan doğuya uzanan efsanevi göçüyle Butimar kuşu, farklı kültürleri ve dünyaları birbirine bağlayan bir simge olarak belirir. Bu kompozisyon, onun mistik yolculuğunu, sevdiğine yakın olmanın hem sevincini hem acısını, solo flütün nefesi ve sesi aracılığıyla anlatmayı amaçlar.',
+        'Bu eser, Fars edebi geleneğinin efsanevi kuşu olan ve daha sonra Türk-İslam kültüründe de önemli bir yer edinen Butimar’ın gizemli yaşamından ve trajik kaderinden esinlenmiştir. Butimar, denize duyduğu derin aşkla bilinir. Deniz kıyısına konar, suyu seyreder, ama ondan asla içmez. Ferîdüddîn-i Attâr’ın Mantıku’t-Tayr’ında Butimar kendi kaderini şöyle anlatır:',
+        '“Deniz kıyısıdır en hoş yurdum, yine de kimse duymaz sesimi… Kıyıda otururum dertli, daima kederli ve perişan; suya hasretle yüreğimi kanla doldururum.”',
+        '— Ferîdüddîn-i Attâr, Mantıku’t-Tayr',
+        'Efsaneye göre Butimar denizi o kadar çok sever ki, tek bir yudumun bile denizi kurutabileceği korkusuyla ondan içmeye kıyamaz ve sonunda susuzluktan ölür. Bu trajik paradoks – sevdiğinin yanı başında olup ona dokunamamak, hayat kaynağının kıyısında yaşayıp ondan pay alamamak – Butimar’ı aşkın ve özlemin güçlü bir sembolü hâline getirmiştir.',
+        'Efsane, klasik Fars şiir geleneğine dayanır ve oradan Orta Doğu ve Orta Asya kültürlerine yayılmıştır.',
+        'Bu müzikal çalışma, Butimar’ın denize olan tutkusunu, ona bu kadar yakınken ondan içememesinin çelişkisini ve sonunda susuzluktan ölme kaderini tasvir eder. Kuş denizin üzerinde süzülür, derinliklerine dalar, yeniden yükselir ve aşkı uğruna feda ettiği hayatının son anlarında gökyüzüne yükselir. Flüt hem kuşun sesini – derin iç çekişlerini ve denizle kurduğu içten bağı – hem de denizin uçsuz bucaksız, ulaşılmaz varlığını taşır.',
+        'Bu eser yalnızca bir kuşun portresini çizmekle kalmaz; insanın imkânsız özlemlerini, ulaşılabilir olanın içinde yaşarken ulaşılamayana duyduğu hasreti ve bu paradoksun yarattığı dayanılmaz gerilimi de yansıtır.',
+        'Bu kompozisyon, flütün sesi aracılığıyla Butimar’ın mistik yolculuğunu, sevdiğine yakın olmanın hem sevincini hem de acısını anlatmayı amaçlar.',
       ],
       fr: [
-        'Cette pièce s’inspire de la vie mystérieuse et du destin tragique de l’oiseau Butimar, une légende née de la mythologie persane qui a ensuite pris une place importante dans la culture turco-islamique. Le Butimar est connu pour son profond amour de la mer. Il glisse au-dessus de l’eau, plonge sous sa surface, mais n’en boit jamais.',
-        'Selon la légende, le Butimar aime la mer si profondément qu’il ne peut se résoudre à y boire, et meurt ainsi de soif. Ce paradoxe tragique — être auprès de ce que l’on aime sans pouvoir le toucher ; vivre au sein de sa source de vie sans pouvoir y prendre part — a fait du Butimar un puissant symbole de l’amour et du désir.',
-        'La légende du Butimar s’enracine dans l’ancienne tradition poétique persane et est mentionnée dans le Shâhnâmeh de Ferdowsi, une épopée qui immortalise non seulement des héros mythiques, mais aussi des figures symboliques de la nature. Au fil du temps, cette légende s’est répandue dans les cultures du Moyen-Orient et d’Asie centrale, et le nom, dérivé du persan « bahri mâ », qui signifie « oiseau d’eau », est devenu Butimar.',
-        'Cette œuvre musicale dépeint la passion du Butimar pour la mer, la contradiction d’en être proche sans pouvoir y boire et, finalement, son destin de mourir de soif. L’oiseau glisse au-dessus de la mer, plonge dans ses profondeurs, remonte, et dans les derniers instants de sa vie, sacrifiée par amour, s’élève vers le ciel. La flûte représente la voix de l’oiseau, ses profonds soupirs et son lien sensuel avec la mer, tandis que son souffle et sa résonance dépeignent l’immensité, l’inaccessibilité et les profonds échos intérieurs de la mer.',
+        'Cette pièce s’inspire de la vie mystérieuse et du destin tragique du Butimar, oiseau légendaire de la tradition littéraire persane qui a ensuite acquis une place importante dans la culture turco-islamique. Le Butimar est connu pour son profond amour de la mer. Il se pose sur le rivage, contemple l’eau, mais n’en boit jamais. Dans Le Cantique des oiseaux de Farîd od-Dîn Attâr, le Butimar décrit ainsi son propre destin :',
+        '« Le rivage de la mer est ma plus douce demeure, et pourtant nul n’entend jamais ma voix… Je suis assis sur le rivage, souffrant, toujours affligé et désolé ; dans le désir de l’eau, j’emplis mon cœur de sang. »',
+        '— Farîd od-Dîn Attâr, Le Cantique des oiseaux (Mantiq at-Tayr)',
+        'Selon la légende, le Butimar aime la mer si profondément qu’il ne peut se résoudre à y boire, de peur qu’une seule gorgée ne suffise à l’assécher. Et ainsi, il meurt de soif. Ce paradoxe tragique – être auprès de ce que l’on aime sans pouvoir le toucher ; vivre au bord de sa source de vie sans pouvoir y prendre part – a fait du Butimar un puissant symbole de l’amour et du désir. La légende s’enracine dans la tradition poétique persane classique, d’où elle s’est répandue dans les cultures du Moyen-Orient et d’Asie centrale.',
+        'Cette œuvre musicale dépeint la passion du Butimar pour la mer, la contradiction d’en être si proche sans pouvoir y boire et, finalement, son destin de mourir de soif. L’oiseau glisse au-dessus de la mer, plonge dans ses profondeurs, remonte, et dans les derniers instants de sa vie, sacrifiée par amour, s’élève vers le ciel. La flûte porte à la fois la voix de l’oiseau, ses profonds soupirs et le lien intime qui l’unit à la mer, et la présence immense et inaccessible de la mer elle-même.',
         'Cette pièce va au-delà de la simple représentation d’un oiseau. Elle reflète les désirs impossibles de l’humanité, l’aspiration à l’inaccessible tout en vivant au sein de l’accessible, et la tension insupportable que crée ce paradoxe.',
-        'Par sa migration légendaire d’ouest en est, l’oiseau Butimar apparaît comme un symbole reliant des cultures et des mondes différents. Cette composition cherche à raconter son voyage mystique, la joie comme la douleur d’être proche de ce qu’il aime, à travers le souffle et la voix de la flûte seule.',
+        'À travers la voix de la flûte, cette composition cherche à raconter le voyage mystique du Butimar : la joie comme la douleur d’être proche de ce qu’il aime.',
       ],
-      // Cahit Külebi'nin "Butimar" şiirinden alıntı telif nedeniyle buraya eklenmedi;
-      // istenirse ilk paragraftan sonra eklenebilir.
       en: [
-        'This piece is inspired by the mysterious life and tragic fate of the Butimar bird, a legend originating from Persian mythology that later gained prominence in Turkish-Islamic culture. The Butimar is known for its deep love of the sea. It glides over the water, dives beneath its surface, yet never drinks from it.',
-        'According to legend, the Butimar loves the sea so deeply that it cannot bring itself to drink from it, and thus dies of thirst. This tragic paradox – being next to what you love, yet unable to touch it; living within your life source, but unable to partake in it – has made the Butimar a powerful symbol of love and longing.',
-        'The Butimar legend is rooted in the ancient Persian poetic tradition and is mentioned in Firdausi\'s Shahnameh, an epic poem that immortalizes not only mythical heroes but also symbolic figures of nature. Over time, this legend spread across Middle Eastern and Central Asian cultures, and the name, derived from the Persian "bahri mâ" meaning "water bird," evolved into Butimar.',
-        'This musical work portrays the Butimar\'s passion for the sea, the contradiction of being near it yet unable to drink from it, and ultimately, its fate of dying of thirst. The bird glides over the sea, dives into its depths, rises again, and in the final moments of its life, sacrificed for love, ascends to the sky. The flute represents the bird\'s voice, its deep sighs, and its sensual connection with the sea, while its breath and resonance depict the vastness, inaccessibility, and profound inner echoes of the sea.',
-        'This piece goes beyond merely portraying a bird. It reflects humanity\'s impossible longings, the yearning for the unattainable while living within the attainable, and the unbearable tension this paradox creates.',
-        'With its legendary migration from west to east, the Butimar bird emerges as a symbol bridging different cultures and worlds. This composition aims to narrate its mystical journey, both the joy and pain of being close to what it loves, through the breath and voice of the solo flute.',
+        'This piece is inspired by the mysterious life and tragic fate of the Butimar, a legendary bird of the Persian literary tradition that later gained prominence in Turkish-Islamic culture. The Butimar is known for its deep love of the sea. It sits on the shore, gazes at the water, yet never drinks from it. In Farid ud-Din Attar’s The Conference of the Birds, the Butimar describes its own fate:',
+        '“The seashore is my sweetest dwelling place, yet no one ever hears my voice… I sit upon the shore in pain, forever sorrowful and forlorn; longing for water, I fill my heart with blood.”',
+        '— Farid ud-Din Attar, The Conference of the Birds (Mantiq al-Tayr)',
+        'According to legend, the Butimar loves the sea so deeply that it cannot bring itself to drink from it, fearing that even a single sip might make the sea run dry. And so it dies of thirst. This tragic paradox – being next to what you love, yet unable to touch it; living beside your life source, but unable to partake in it – has made the Butimar a powerful symbol of love and longing. The legend is rooted in the classical Persian poetic tradition, and from there it spread across Middle Eastern and Central Asian cultures.',
+        'This musical work portrays the Butimar’s passion for the sea, the contradiction of being near it yet unable to drink from it, and ultimately, its fate of dying of thirst. The bird glides over the sea, dives into its depths, rises again, and in the final moments of its life, sacrificed for love, ascends to the sky. The flute embodies both the bird’s voice, with its deep sighs and its intimate bond with the sea, and the vast, unreachable presence of the sea itself.',
+        'This piece goes beyond merely portraying a bird. It reflects humanity’s impossible longings, the yearning for the unattainable while living within the attainable, and the unbearable tension this paradox creates.',
+        'Through the voice of the flute, this composition aims to narrate the Butimar’s mystical journey: both the joy and the pain of being close to what it loves.',
       ],
     },
   },

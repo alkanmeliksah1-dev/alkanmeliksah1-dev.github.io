@@ -89,6 +89,11 @@ const nlAction = site.forms.newsletter[lang];
   document.documentElement.classList.add('tabs-ready');
   const fromHash = () => (location.hash === '#newsletter' ? 'p-newsletter' : 'p-message');
   show(fromHash());
+  // Partisyon sayfasından gelen: konu "Partisyon ve kayıt" seçili gelir
+  if (new URLSearchParams(location.search).get('subject') === 'scores') {
+    const sel = document.getElementById('c-subject') as HTMLSelectElement | null;
+    if (sel && sel.options[3]) sel.selectedIndex = 3;
+  }
   // Brevo'daki onay bağlantısından dönüş: bülten sekmesinde teşekkür mesajı
   const done = new URLSearchParams(location.search).get('subscribed') === '1';
   if (done) {
