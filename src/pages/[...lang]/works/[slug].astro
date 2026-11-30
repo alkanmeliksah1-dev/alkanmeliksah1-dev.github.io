@@ -34,7 +34,7 @@ const scoreHref = href(lang, 'contact') + '?subject=scores';
     {w.award && <p class="award">{w.award[lang]}</p>}
     {w.links && <p class="links">{w.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.kind === 'watch' ? ui.watchOn[lang] : ui.listenOn[lang]}</a>)}</p>}
     {w.score && (
-      <a class={`score${w.score[0] > w.score[1] ? ' score--wide' : ''}`} href={scoreHref}>
+      <a class={`score${w.score[0] > w.score[1] ? ' score--wide' : ''}`} href={scoreHref} style={`aspect-ratio: ${w.score[0]} / ${w.score[1]}`}>
         <img src={`/images/scores/${w.slug}-560.webp`} srcset={`/images/scores/${w.slug}-560.webp 560w, /images/scores/${w.slug}-1120.webp 1120w`}
           sizes={w.score[0] > w.score[1] ? '(max-width: 900px) 92vw, 520px' : '(max-width: 900px) 70vw, 340px'}
           width={w.score[0]} height={w.score[1]} alt={`${w.title} · ${ui.scoreAlt[lang]}`} loading="lazy" decoding="async" />
