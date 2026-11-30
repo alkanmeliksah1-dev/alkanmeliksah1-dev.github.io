@@ -368,6 +368,7 @@ export const works: {
   },
   {
     slug: 'butimar', year: '2024', cat: 'concert', title: 'Butimar',
+    score: [1120, 1585],
     scoring: { en: 'for flute', tr: 'flüt için', fr: 'pour flûte' },
     notes: {
       tr: [
