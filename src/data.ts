@@ -169,18 +169,18 @@ export const motto: T = {
 // TR ve EN metinler Melikşah'ın kendi metni. FR çeviri taslağıdır, kontrol edilmeli.
 export const statement: Record<Lang, string[]> = {
   tr: [
-    'İstanbul merkezli besteci Melikşah Alkan (d. 2005), müziği salt fiziksel ve materyalist bir ses organizasyonu olarak ele almayı reddederek tüm sanatsal odağını sesin metafiziksel ve dramatik potansiyeline yöneltir.',
+    'Melikşah Alkan, müziği salt fiziksel ve materyalist bir ses organizasyonu olarak ele almayı reddederek tüm sanatsal odağını sesin metafiziksel ve dramatik potansiyeline yöneltir.',
     'Her işitsel formun kendi "içsel zorunluluğu" etrafında şekillenmesi gerektiği fikrinden hareketle aldığı yapısal kararlar, sesin görünmeyen manevi katmanlarını ve içsel dinamiklerini açığa çıkarma gayesinin doğrudan bir sonucudur.',
     'Nitekim Alkan, akustik ve elektronik dokuları sahnede kendi gerçekliğini dayatan tiyatral karakterler gibi kurgularken, dramaturjiyi dekoratif bir eklenti olarak değil, inşa ettiği işitsel mimarinin organik bir bileşeni kılıp çok katmanlı ve tinsel bir ses mekânı yaratmaktadır.',
   ],
   en: [
-    'Istanbul-based composer Melikşah Alkan (b. 2005) rejects the treatment of music as a purely physical and materialistic organization of sound, directing his entire artistic focus toward its metaphysical and dramatic potential.',
+    'Melikşah Alkan rejects the treatment of music as a purely physical and materialistic organization of sound, directing his entire artistic focus toward its metaphysical and dramatic potential.',
     'His structural decisions, driven by the idea that every auditory form must take shape around its own "inner necessity," are a direct result of his aim to reveal the invisible, spiritual layers and internal dynamics of sound.',
     'Indeed, as he constructs acoustic and electronic textures like theatrical characters imposing their own reality on stage, Alkan utilizes dramaturgy not as a decorative appendage, but as an organic component of the auditory architecture he builds, thereby creating a multi-layered and numinous sound space.',
   ],
 
   fr: [
-    'Compositeur basé à Istanbul, Melikşah Alkan (né en 2005) refuse d’envisager la musique comme une simple organisation physique et matérialiste du son, et consacre toute son attention artistique au potentiel métaphysique et dramatique du son.',
+    'Melikşah Alkan refuse d’envisager la musique comme une simple organisation physique et matérialiste du son, et consacre toute son attention artistique au potentiel métaphysique et dramatique du son.',
     'Partant de l’idée que chaque forme sonore doit se construire autour de sa propre « nécessité intérieure », ses choix structurels découlent directement de la volonté de révéler les strates spirituelles invisibles et les dynamiques internes du son.',
     'Alkan conçoit les textures acoustiques et électroniques comme des personnages de théâtre qui imposent sur scène leur propre réalité. Loin de faire de la dramaturgie un ornement, il en fait une composante organique de l’architecture sonore qu’il édifie, créant un espace sonore spirituel aux multiples strates.',
   ],

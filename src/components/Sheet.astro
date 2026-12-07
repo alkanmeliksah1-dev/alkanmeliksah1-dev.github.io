@@ -1,9 +1,10 @@
 ---
 import { nav, type Lang } from '../data';
-const { lang, slug, title, kicker } = Astro.props as { lang: Lang; slug: string; title?: string; kicker?: string };
+const { lang, slug, title, kicker, back } = Astro.props as { lang: Lang; slug: string; title?: string; kicker?: string; back?: { href: string; label: string } };
 const heading = title ?? nav.find((n) => n.slug === slug)!.label[lang];
 ---
 <article class="panel sheet">
+  {back && <a class="back-top" href={back.href}><span aria-hidden="true">←</span> {back.label}</a>}
   {kicker ? <header class="sheet-title has-kicker"><p class="eyebrow">{kicker}</p><h1>{heading}</h1></header> : <h1 class="sheet-title">{heading}</h1>}
   <slot />
 </article>

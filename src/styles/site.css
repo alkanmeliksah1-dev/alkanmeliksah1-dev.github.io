@@ -182,7 +182,9 @@ html[data-swapped] .menu li a[aria-current]::after { animation: line-in .7s .05s
 .menu-btn { display: none; }
 
 /* ---------- içerik paneli ---------- */
-main { min-height: 100vh; }
+/* sayfa kısaysa tam ekran boyunda kalır (alt bilgi dahil), uzunsa uzar: içerik sığıyorsa kaydırma olmaz */
+body { display: flex; flex-direction: column; }
+main { flex: 1 0 auto; display: flow-root; }
 .sheet {
   margin: 44px var(--edge) 44px calc(44px + var(--nav-w) + 28px);
   max-width: 840px;
@@ -391,13 +393,12 @@ a.contact-line:hover { color: var(--accent); }
 .motto {
   display: block; margin: 0 0 calc(30px * var(--z, 1)) auto; max-width: 23em;
   font: 400 calc(21px * var(--z, 1))/1.45 var(--text); letter-spacing: -.003em; color: var(--ink);
-  text-wrap: balance; text-shadow: 0 1px 24px rgba(0, 0, 0, .6);
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-shadow: 0 1px 24px rgba(0, 0, 0, .6);
   background: linear-gradient(var(--accent), var(--accent)) 100% 100% / 0 1px no-repeat;
   padding-bottom: 4px;
   transition: color .4s, background-size .6s cubic-bezier(.2, .7, .2, 1);
 }
-.motto::after { content: " →"; color: var(--accent); opacity: 0; transition: opacity .4s; }
-@media (hover: hover) { .motto:hover { color: var(--accent); background-size: 100% 1px; background-position: 0 100%; } .motto:hover::after { opacity: 1; } }
+@media (hover: hover) { .motto:hover { color: var(--accent); background-size: 100% 1px; background-position: 0 100%; } }
 .motto:active { opacity: .7; }
 
 /* ---------- etkinlik kartlarında köşedeki tarih kutusu ---------- */
@@ -500,7 +501,7 @@ a.contact-line:hover { color: var(--accent); }
 }
 @media (max-width: 900px) and (orientation: portrait) {
   /* İletişim: panel ekranın altına, yüz üstte görünsün */
-  .page-contact main { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; }
+  .page-contact main { display: flex; flex-direction: column; justify-content: flex-end; }
   .page-contact .sheet { margin-bottom: 0; }
 }
 @media (max-width: 900px) {
@@ -623,3 +624,9 @@ address::selection, cite::selection, q::selection, sup::selection, sub::selectio
 .note-quote { margin: 22px 0 22px 0; padding: 2px 0 2px 20px; border-left: 1px solid var(--accent); font-style: italic; }
 .note-quote p { margin: 0; }
 .note-quote footer { margin-top: 8px; font-style: normal; font-size: 13px; letter-spacing: .04em; color: var(--dim); }
+
+/* detay sayfalarında üstte geri düğmesi: Etkinlikler / Çalışmalar listesine döner */
+.back-top { display: inline-flex; align-items: center; gap: 10px; margin: -6px 0 18px; padding: 8px 0; font: 400 12px/1.4 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); position: relative; }
+.back-top span { display: inline-block; transition: transform .3s ease; }
+@media (hover: hover) { .back-top:hover { color: var(--ink); } .back-top:hover span { transform: translateX(-4px); } }
+.back-top:active { opacity: .6; }

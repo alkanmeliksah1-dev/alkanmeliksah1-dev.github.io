@@ -52,4 +52,8 @@ export const eventWho = (e: Event, lang: Lang): { k?: string; v: string }[] => {
 export const eventWhere = (e: Event, lang: Lang, noTime = false) =>
   [e.kind === 'release' ? [e.label, e.venue?.[lang]].filter(Boolean).join(', ') : e.venue?.[lang] ?? venueTba[lang], noTime ? fullDate(e.date, lang) : eventDate(e, lang)].filter(Boolean).join(' · ');
 
+// Yalnızca yer (etkinlik listesinde tarih/saat tarih kutusunda durur)
+export const eventPlace = (e: Event, lang: Lang) =>
+  e.kind === 'release' ? [e.label, e.venue?.[lang]].filter(Boolean).join(', ') : e.venue?.[lang] ?? venueTba[lang];
+
 export const kindLabel = (e: Event, lang: Lang) => eventKinds[e.kind][lang];

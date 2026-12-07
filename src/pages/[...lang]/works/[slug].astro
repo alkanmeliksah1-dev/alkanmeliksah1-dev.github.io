@@ -23,7 +23,7 @@ const scoreHref = href(lang, 'contact') + '?subject=scores';
 ---
 <Base lang={lang} slug={`works/${w.slug}`} section="works" title={w.title} bg={photos.works}
   description={workDescription(w, lang)} image={workImage(w, lang)} ld={workLd(w, lang, nav.find((n) => n.slug === 'works')!.label[lang])}>
-  <Sheet lang={lang} slug="works" title={w.title} kicker={w.year}>
+  <Sheet lang={lang} slug="works" title={w.title} kicker={w.year} back={{ href: `${href(lang, 'works')}#${w.cat}`, label: nav.find((n) => n.slug === 'works')!.label[lang] }}>
     {workSub(w, lang) && <p class="sub">{workSub(w, lang)}</p>}
     {eventsOf(w).map((e) => (
       <div class="perf">

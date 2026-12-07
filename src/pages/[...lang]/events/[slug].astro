@@ -14,7 +14,7 @@ const listTitle = e.kind === 'release' ? ui.tracklist[lang] : ui.program[lang];
 ---
 <Base lang={lang} slug={`events/${e.slug}`} section="events" title={e.title} bg={photos.events}
   description={eventDescription(e, lang)} image={eventImage(e, lang)} ld={eventLd(e, lang, nav.find((n) => n.slug === 'events')!.label[lang])}>
-  <Sheet lang={lang} slug="events" title={eventHeading(e)} kicker={eventEyebrow(e, lang)}>
+  <Sheet lang={lang} slug="events" title={eventHeading(e)} kicker={eventEyebrow(e, lang)} back={{ href: href(lang, 'events'), label: nav.find((n) => n.slug === 'events')!.label[lang] }}>
     <div class:list={['detail', { 'has-poster': e.poster }]}>
       <div>
         {workSub(w, lang) && <p class="sub">{workSub(w, lang)}</p>}
