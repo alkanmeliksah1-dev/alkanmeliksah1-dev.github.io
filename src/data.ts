@@ -535,8 +535,9 @@ export const events: {
     sources: ['https://gilgamesh.foundation/competition-3/'],
   },
   {
-    slug: 'ro-ap', kind: 'theatre', date: '2026-12-14', time: '20:00', premiere: true,
+    slug: 'ro-ap', kind: 'theatre', date: '2026-12-24', time: '19:00', premiere: true,
     title: 'Ro-Ap', work: 'ro-ap', poster: 'poster-roap',
+    venue: R('Balat Zincirli Sahne, Istanbul', 'Balat Zincirli Sahne, İstanbul', 'Balat Zincirli Sahne, Istanbul'),
     credits: [
       { role: R('Project advisor', 'Proje danışmanı', 'Conseiller du projet'), names: 'Prof. Dr. Süreyya Temel' },
       { role: R('Assistant director', 'Yönetmen yardımcısı', 'Assistant à la mise en scène'), names: 'Görkem Ergin' },
@@ -547,7 +548,7 @@ export const events: {
       { role: R('Movement design', 'Hareket tasarımı', 'Mouvement'), names: 'Melisa Akuş' },
       { role: R('Music, sound design and mixing', 'Müzik, ses tasarımı ve miksaj', 'Musique, création sonore et mixage'), names: 'Melikşah Alkan' },
       { role: R('Poster design', 'Afiş tasarımı', 'Affiche'), names: 'Su Eda Bostancı' },
-      { role: R('Technical team', 'Teknik ekip', 'Équipe technique'), names: 'Atakan Yunus Uludağ, Muhammed Işıktaş, Ramazan Metin, Umut Yaşar İnan, Yusuf Akıl' },
+      { role: R('Technical team', 'Teknik ekip', 'Équipe technique'), names: 'Atakan Yunus Uludağ, Emircan Yaz, Muhammed Işıktaş, Ramazan Metin, Umut Yaşar İnan, Yusuf Akıl' },
     ],
   },
   {
