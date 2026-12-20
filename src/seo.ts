@@ -210,6 +210,8 @@ export const eventLd = (e: Ev, lang: Lang, section: string) => {
         '@type': e.kind === 'theatre' ? 'TheaterEvent' : 'MusicEvent',
         name: e.title, url: page, inLanguage: lang,
         startDate: e.time ? `${e.date}T${e.time}` : e.date,
+        // tek günlük etkinlikler: bitiş aynı gün (Google'ın "endDate eksik" uyarısı için)
+        endDate: e.date,
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         ...(venue ? { location: { '@type': 'Place', name: venue.split(',')[0].trim(), address: venue } } : {}),
@@ -218,6 +220,9 @@ export const eventLd = (e: Ev, lang: Lang, section: string) => {
         ...(performers.length ? { performer: performers } : {}),
         ...(comp ? { workPerformed: comp } : {}),
         ...(e.festival ? { superEvent: { '@type': 'Festival', name: e.festival[lang] } } : {}),
+        // düzenleyen: festival varsa festival, yoksa etkinliğin yapıldığı kurum/sahne (Google'ın "organizer eksik" uyarısı için)
+        ...(e.festival ? { organizer: { '@type': 'Organization', name: e.festival[lang] } }
+          : venue ? { organizer: { '@type': 'Organization', name: venue.split(',')[0].trim() } } : {}),
         ...(e.credits?.length ? { contributor: { '@id': PERSON_ID } } : {}),
       };
   return {

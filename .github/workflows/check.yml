@@ -1,0 +1,30 @@
+name: Site erişim kontrolü
+
+# Her saat başı sitenin açıldığını kontrol eder. Ana sayfa ve birkaç sayfa 5 dakika boyunca
+# arka arkaya açılmazsa bu iş başarısız olur ve GitHub hesap e-postasına bildirim gönderir.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Sayfaları kontrol et
+        run: |
+          fail=0
+          for u in https://meliksahalkan.com/ https://meliksahalkan.com/tr/ https://meliksahalkan.com/tr/events/ https://www.meliksahalkan.com/; do
+            ok=0
+            for i in 1 2 3 4 5; do
+              code=$(curl -s -o /dev/null -L -w '%{http_code}' --max-time 20 "$u" || echo 000)
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              echo "$u -> $code (deneme $i)"; sleep 60
+            done
+            [ $ok = 1 ] && echo "$u açık" || { echo "::error::$u açılmıyor"; fail=1; }
+          done
+          exit $fail
